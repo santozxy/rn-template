@@ -92,7 +92,7 @@ src/
     app/settings/
     app/users/{list,create,details,update}/
   components/
-  domains/
+  domains/                    # Requests e contratos da API por domínio
   hooks/
   lib/
   providers/
@@ -102,6 +102,18 @@ src/
 ```
 
 Arquivos que não representam entradas de tela seguem `kebab-case`. Os formulários de criação e atualização possuem seus próprios `fields` e tipos para poderem evoluir independentemente.
+
+### Fronteira dos domínios
+
+`src/domains/[dominio]` concentra somente as requests, os tipos do contrato da
+API e helpers usados diretamente para montar, interpretar ou normalizar essas
+requests e responses.
+
+Transformações de mapa, formatação, estado de componente e outros auxiliares de
+apresentação não pertencem ao domínio. Quando usados por uma única tela ou
+componente, devem ficar em um `helpers.ts` próximo ao consumidor. Somente
+auxiliares realmente compartilhados por múltiplos consumidores devem ser
+movidos para `src/utils`.
 
 ## Persistência por usuário
 
@@ -154,35 +166,35 @@ O projeto possui módulos nativos e deve ser executado em development build. O E
 
 ## Builds locais
 
-O projeto gera os artefatos diretamente com Gradle e Xcode, sem EAS. Use o wizard para escolher o ambiente da API e o tipo de artefato:
+O projeto gera os artefatos diretamente com Gradle e Xcode, sem EAS. Todo o
+fluxo de release parte de um único comando:
 
 ```bash
 bun run build
 ```
 
-Também há comandos nativos diretos:
+O wizard permite escolher:
 
-```bash
-bun run build:android:apk
-bun run build:android:aab
-bun run build:ios:archive
-```
+- ambiente: produção, demonstração ou desenvolvimento;
+- plataforma: somente Android, somente iOS ou as duas;
+- artefato Android: AAB, APK ou ambos;
+- versionamento: `major`, `minor`, `patch`, somente incremento do build Android
+  ou nenhuma alteração de versão/build.
 
-O wizard também solicita o tipo de versionamento. Para atualizar versões sem iniciar um build, use:
+O comando formata e valida o projeto antes de gerar os artefatos. `major`, `minor`
+e `patch` seguem versionamento semântico; "incrementar apenas o build Android"
+preserva a versão pública e incrementa o `versionCode`; "não alterar" mantém
+ambos intactos. `package.json`, `app.json`, `android/app/build.gradle` e o projeto
+Xcode permanecem sincronizados. O número interno do build iOS é gerenciado pelo
+Xcode, enquanto o `Info.plist` herda automaticamente a versão do projeto.
 
-```bash
-bun run version:patch
-bun run version:minor
-bun run version:major
-bun run version:build
-```
+- Android: ao terminar, o Finder abre a pasta do APK ou revela o AAB gerado.
+- iOS: o Archive é salvo no diretório padrão do Xcode e aberto diretamente no
+  Organizer, pronto para **Distribute App**.
 
-`major`, `minor` e `patch` seguem versionamento semântico. `version:build` mantém a versão pública e incrementa apenas `versionCode` no Android e `CURRENT_PROJECT_VERSION` no iOS. Os comandos mantêm sincronizados `package.json`, `app.json`, `android/app/build.gradle` e o projeto Xcode.
-
-- APK: `android/app/build/outputs/apk/release/`
-- AAB: `android/app/build/outputs/bundle/release/app-release.aab`
-- Archive iOS: `ios/build/rntemplate.xcarchive`
-
-O wizard define `EXPO_PUBLIC_MODE` como `dev`, `demo` ou `prod`. As URLs continuam vindo do `.env`. O build iOS usa a assinatura configurada no projeto Xcode; a exportação do `.ipa` deve ser feita pelo Organizer ou com um `ExportOptions.plist` específico da conta.
+O wizard define `EXPO_PUBLIC_MODE` como `dev`, `demo` ou `prod`. As URLs
+continuam vindo do `.env`. O build iOS usa a assinatura configurada no projeto
+Xcode. O Android exige `android/app/release.keystore`; o comando interrompe antes
+de alterar a versão quando essa chave não existe.
 
 # rn-template

@@ -63,6 +63,25 @@ react {
     autolinkLibrariesWithApp()
 }
 
+// The React Native Gradle plugin does not track Expo's environment files by
+// default. Without these inputs, assembleRelease may reuse a JavaScript bundle
+// generated with a previous EXPO_PUBLIC_MODE until the project is cleaned.
+def expoEnvironmentFiles = fileTree(projectRoot) {
+    include ".env*"
+}
+
+tasks.configureEach { task ->
+    if (task.name.startsWith("createBundle") && task.name.endsWith("JsAndAssets")) {
+        task.inputs.files(expoEnvironmentFiles)
+            .withPropertyName("expoEnvironmentFiles")
+            .withPathSensitivity(org.gradle.api.tasks.PathSensitivity.RELATIVE)
+        task.inputs.property(
+            "expoPublicEnvironment",
+            providers.environmentVariablesPrefixedBy("EXPO_PUBLIC_")
+        )
+    }
+}
+
 /**
  * Set this to true in release builds to optimize the app using [R8](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization).
  */

@@ -7,10 +7,19 @@ import path from "node:path";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const kind = process.argv[2];
 const dryRun = process.argv.includes("--dry-run");
-const validKinds = new Set(["major", "minor", "patch", "build"]);
+const validKinds = new Set(["major", "minor", "patch", "build", "none"]);
+const platformArgument = process.argv.indexOf("--platform");
+const platform =
+  platformArgument === -1 ? "all" : process.argv[platformArgument + 1];
+const validPlatforms = new Set(["android", "ios", "all"]);
 
 if (!validKinds.has(kind)) {
-  console.error("Uso: node scripts/version.mjs <major|minor|patch|build>");
+  console.error("Uso: node scripts/version.mjs <major|minor|patch|build|none>");
+  process.exit(1);
+}
+
+if (!validPlatforms.has(platform)) {
+  console.error("Plataforma inválida. Use android, ios ou all.");
   process.exit(1);
 }
 
@@ -99,15 +108,10 @@ const nextVersion =
 const androidVersionCode = Number(
   uniqueMatches(androidBuild, /versionCode\s+(\d+)/g, "versionCode do Android"),
 );
-const iosBuildNumber = Number(
-  uniqueMatches(
-    iosProject,
-    /CURRENT_PROJECT_VERSION = (\d+);/g,
-    "CURRENT_PROJECT_VERSION do iOS",
-  ),
-);
-const nextAndroidVersionCode = androidVersionCode + 1;
-const nextIosBuildNumber = iosBuildNumber + 1;
+const nextAndroidVersionCode =
+  kind !== "none" && (platform === "android" || platform === "all")
+    ? androidVersionCode + 1
+    : androidVersionCode;
 
 packageJson.version = nextVersion;
 appJson.expo.version = nextVersion;
@@ -115,25 +119,19 @@ appJson.expo.version = nextVersion;
 const nextAndroidBuild = androidBuild
   .replace(/versionCode\s+\d+/, `versionCode ${nextAndroidVersionCode}`)
   .replace(/versionName\s+"[^"]+"/, `versionName "${nextVersion}"`);
-const nextIosProject = iosProject
-  .replace(
-    /CURRENT_PROJECT_VERSION = \d+;/g,
-    `CURRENT_PROJECT_VERSION = ${nextIosBuildNumber};`,
-  )
-  .replace(
-    /MARKETING_VERSION = [^;]+;/g,
-    `MARKETING_VERSION = ${nextVersion};`,
-  );
+const nextIosProject = iosProject.replace(
+  /MARKETING_VERSION = [^;]+;/g,
+  `MARKETING_VERSION = ${nextVersion};`,
+);
 
 console.log(
   [
-    `${dryRun ? "Simulação" : "Versão atualizada"}: ${currentVersion} → ${nextVersion}`,
-    `Android versionCode: ${androidVersionCode} → ${nextAndroidVersionCode}`,
-    `iOS build number: ${iosBuildNumber} → ${nextIosBuildNumber}`,
+    `${dryRun ? "🧪 Simulação" : kind === "none" ? "🔒 Versionamento mantido" : "🏷️  Versão atualizada"}: ${currentVersion} → ${nextVersion}`,
+    `🤖 Android versionCode: ${androidVersionCode} → ${nextAndroidVersionCode}`,
   ].join("\n"),
 );
 
-if (!dryRun) {
+if (!dryRun && kind !== "none") {
   writeFileSync(paths.package, `${JSON.stringify(packageJson, null, 2)}\n`);
   writeFileSync(paths.app, `${JSON.stringify(appJson, null, 2)}\n`);
   writeFileSync(paths.android, nextAndroidBuild);
