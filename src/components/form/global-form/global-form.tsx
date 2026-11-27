@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useNetwork } from "@/hooks/use-network";
 import { DEFAULT_OFFLINE_MESSAGE } from "@/lib/network/offline";
 import { toast } from "@/lib/toast";
+import { FORM_KEYBOARD_BOTTOM_OFFSET } from "@/utils/keyboard";
 import {
   FormProvider,
   useForm,
@@ -139,6 +140,8 @@ export function GlobalForm<T extends Record<string, any>>({
       <FormProvider {...methods}>
         <View className="flex-1">
           <KeyboardAwareScrollView
+            bottomOffset={scrollable ? FORM_KEYBOARD_BOTTOM_OFFSET : 0}
+            keyboardShouldPersistTaps="handled"
             ref={scrollViewRef}
             style={{ flex: 1 }}
             className="bg-background"

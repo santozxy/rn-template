@@ -8,6 +8,7 @@ import { login } from "@/domains/auth/requests";
 import type { Auth, Credentials } from "@/domains/auth/types";
 import { useAction } from "@/hooks/use-action";
 import { useAuth } from "@/hooks/use-auth";
+import { FORM_KEYBOARD_BOTTOM_OFFSET } from "@/utils/keyboard";
 import { useForm } from "react-hook-form";
 import { Keyboard } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
@@ -41,6 +42,7 @@ export function Login() {
   return (
     <FormScreen contentSize="form">
       <KeyboardAwareScrollView
+        bottomOffset={FORM_KEYBOARD_BOTTOM_OFFSET}
         style={{ flex: 1 }}
         contentContainerClassName="gap-6"
         keyboardShouldPersistTaps="handled"
@@ -75,7 +77,6 @@ export function Login() {
           autoCorrect={false}
           keyboardType="email-address"
           placeholder="Informe seu e-mail"
-          returnKeyType="next"
           rules={{
             required: "Informe o nome de usuário.",
           }}

@@ -1,8 +1,13 @@
 import { Dialog } from "@/components/ui/dialog";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import {
+  useFocusEffect,
+  useIsFocused,
+  useNavigation,
+} from "@react-navigation/native";
 import { logger } from "logger";
 import React, { useCallback, useState } from "react";
 import { BackHandler } from "react-native";
+import { KeyboardToolbar } from "react-native-keyboard-controller";
 import { Screen, type ScreenProps } from "./screen";
 
 export interface FormScreenProps extends Omit<
@@ -22,6 +27,7 @@ export function FormScreen({
 }: FormScreenProps) {
   const [dialogVisible, setDialogVisible] = useState(false);
   const navigation = useNavigation();
+  const isFocused = useIsFocused();
 
   const requestExit = useCallback(() => setDialogVisible(true), []);
 
@@ -56,6 +62,13 @@ export function FormScreen({
         canGoBack={navigation.canGoBack()}
         onBackPress={requestExit}
       />
+      {isFocused && !dialogVisible && (
+        <KeyboardToolbar>
+          <KeyboardToolbar.Prev />
+          <KeyboardToolbar.Next />
+          <KeyboardToolbar.Done text="Concluir" />
+        </KeyboardToolbar>
+      )}
       <Dialog
         variant="destructive"
         show={dialogVisible}
