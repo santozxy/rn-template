@@ -1,3 +1,4 @@
+import { useAuth } from "@/hooks/use-auth";
 import { LoadingScreen } from "@/routes/loading";
 import {
   PlusJakartaSans_400Regular,
@@ -9,11 +10,11 @@ import {
 } from "@expo-google-fonts/plus-jakarta-sans";
 import type { PropsWithChildren } from "react";
 import { useCallback, useEffect, useState } from "react";
-import { ThemeProvider } from "./providers/theme-provider";
 
 const LOADING_ANIMATION_TIMEOUT_MS = 4000;
 
 export function Initialize({ children }: PropsWithChildren) {
+  const { isLoading: restoringSession } = useAuth();
   const [animationFinished, setAnimationFinished] = useState(false);
   const [animationTimedOut, setAnimationTimedOut] = useState(false);
   const [fontsLoaded, fontError] = useFonts({
@@ -42,12 +43,8 @@ export function Initialize({ children }: PropsWithChildren) {
   const fontsReady = fontsLoaded || !!fontError;
   const animationReady = animationFinished || animationTimedOut;
 
-  if (!fontsReady || !animationReady) {
-    return (
-      <ThemeProvider>
-        <LoadingScreen onAnimationFinish={handleAnimationFinish} />
-      </ThemeProvider>
-    );
+  if (!fontsReady || !animationReady || restoringSession) {
+    return <LoadingScreen onAnimationFinish={handleAnimationFinish} />;
   }
 
   return children;

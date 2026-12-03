@@ -1,4 +1,5 @@
 import { isDemo, isLocal } from "@/api/config";
+import { Initialize } from "@/initialize";
 import { initializeNativeWindInterop } from "@/lib/nativewind/config";
 import { toastConfig } from "@/lib/toast/config";
 import { deviceStorage, initializeStorage } from "@/storage/config";
@@ -30,13 +31,15 @@ export function Providers({ children }: React.PropsWithChildren) {
             <KeyboardProvider>
               <UploadProvider>
                 <AuthProvider>
-                  <TanstackQueryProvider>
-                    <NetworkProvider>
-                      <BottomSheetModalProvider>
-                        {children}
-                      </BottomSheetModalProvider>
-                    </NetworkProvider>
-                  </TanstackQueryProvider>
+                  <Initialize>
+                    <TanstackQueryProvider>
+                      <NetworkProvider>
+                        <BottomSheetModalProvider>
+                          {children}
+                        </BottomSheetModalProvider>
+                      </NetworkProvider>
+                    </TanstackQueryProvider>
+                  </Initialize>
                   <Toast config={toastConfig} />
                 </AuthProvider>
               </UploadProvider>

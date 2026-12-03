@@ -16,10 +16,9 @@ import { useMemo } from "react";
 import { AppStack } from "./app-stack";
 import { AuthStack } from "./auth-stack";
 import { linking } from "./linking";
-import { LoadingScreen } from "./loading";
 
 export function Routes() {
-  const { auth, isLoading, userStorage } = useAuth();
+  const { auth, userStorage } = useAuth();
   const { status } = useNetwork();
   const hasUnavailableData = useHasUnavailableOfflineQueries();
   const { colors, theme } = useTheme();
@@ -54,7 +53,7 @@ export function Routes() {
         />
       )}
       <NavigationContainer linking={linking} theme={navigationTheme}>
-        {isLoading ? <LoadingScreen /> : auth ? <AppStack /> : <AuthStack />}
+        {auth ? <AppStack /> : <AuthStack />}
       </NavigationContainer>
     </View>
   );
