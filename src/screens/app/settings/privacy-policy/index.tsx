@@ -1,6 +1,7 @@
 import { ScrollableScreen } from "@/components/layout/screens/scrollable";
 import { Text } from "@/components/ui/text";
 import { View } from "@/components/ui/view";
+import type { AppScreenProps } from "@/routes/types";
 import React from "react";
 import {
   type PolicyBlock,
@@ -10,9 +11,13 @@ import {
 
 const LAST_UPDATED_AT = "28/07/2026";
 
-export function PrivacyPolicy() {
+export function PrivacyPolicy({ navigation }: AppScreenProps<"PrivacyPolicy">) {
   return (
-    <ScrollableScreen title="Política de Privacidade">
+    <ScrollableScreen
+      title="Política de Privacidade"
+      canGoBack={navigation.canGoBack()}
+      onBackPress={navigation.goBack}
+    >
       <View className="gap-7 pb-8">
         <Text
           selectable

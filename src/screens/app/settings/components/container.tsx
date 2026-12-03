@@ -9,7 +9,8 @@ interface ContainerProps {
 export function Container({ children, onPress }: ContainerProps) {
   return (
     <Pressable
-      className="h-14 flex-row items-center gap-4 rounded-lg px-4"
+      accessibilityRole={onPress ? "button" : undefined}
+      className="min-h-16 flex-row items-center gap-3 px-4 py-3 active:bg-surface-muted"
       onPress={onPress}
     >
       {children}

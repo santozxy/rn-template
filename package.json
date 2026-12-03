@@ -78,12 +78,7 @@
     "check": "bun run format && bun run typecheck && bun run lint && bun run dependencies:check",
     "build": "node scripts/build.mjs",
     "android:clean": "cd android && ./gradlew clean",
-    "reinstall": "bun install --force --frozen-lockfile",
-    "reinstall:ios": "bun run reinstall && bun run ios:pods:clean",
-    "ios:pods": "cd ios && pod install",
-    "ios:pods:repo-update": "cd ios && pod install --repo-update",
-    "ios:pods:clean": "cd ios && pod deintegrate && pod install",
-    "ios:clean": "xcodebuild -workspace ios/rntemplate.xcworkspace -scheme rntemplate clean"
+    "ios:clean": "rm -rf node_modules ios/Pods ios/build && rm -rf ~/Library/Developer/Xcode/DerivedData/rntemplate-* && bun install --frozen-lockfile && cd ios && pod install && cd .."
   },
   "private": true,
   "expo": {

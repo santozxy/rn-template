@@ -14,8 +14,8 @@ import { Keyboard } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 
 const defaultValues: Credentials = {
-  email: "admin.syslae",
-  password: "Admin@123",
+  email: "admin@syslae.com",
+  password: "password",
 };
 
 export function Login() {

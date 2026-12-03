@@ -1,5 +1,6 @@
 import { usePushNotifications } from "@/hooks/use-push-notifications";
 import { Settings } from "@/screens/app/settings";
+import { PrivacyPolicy } from "@/screens/app/settings/privacy-policy";
 import { ReportProblems } from "@/screens/app/settings/report-problems";
 import { CreateUser } from "@/screens/app/users/create";
 import { UserDetails } from "@/screens/app/users/details";
@@ -14,6 +15,7 @@ export type AppStackParamList = {
   UserDetails: { userId: string };
   UserUpdate: { userId: string };
   Settings: undefined;
+  PrivacyPolicy: undefined;
   ReportProblems: undefined;
 };
 
@@ -39,6 +41,7 @@ export function AppStack() {
         options={{ gestureEnabled: false }}
       />
       <Screen name="Settings" component={Settings} />
+      <Screen name="PrivacyPolicy" component={PrivacyPolicy} />
       <Screen name="ReportProblems" component={ReportProblems} />
     </Navigator>
   );

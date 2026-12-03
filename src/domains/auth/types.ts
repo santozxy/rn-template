@@ -10,6 +10,7 @@ export interface User {
   tenantId: string;
   name: string;
   email: string;
+  avatarUrl?: string | null;
   phone: string;
   role: UserRole;
   createdAt: string;

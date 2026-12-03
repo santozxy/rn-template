@@ -1,7 +1,7 @@
 export const images = {
   logo: require("./images/logo.png"),
-  onboardingLight: require("./images/onboarding-light.svg"),
-  onboardingDark: require("./images/onboarding-dark.svg"),
+  onboardingWelcome: require("./images/onboarding-welcome.png"),
+  onboardingFeatures: require("./images/onboarding-features.png"),
   // Adicione outras imagens aqui conforme necessário
 };
 

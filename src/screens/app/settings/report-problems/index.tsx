@@ -23,7 +23,11 @@ export function ReportProblems({
   };
 
   return (
-    <ScrollableScreen title="Reportar Problemas">
+    <ScrollableScreen
+      title="Reportar Problemas"
+      canGoBack={navigation.canGoBack()}
+      onBackPress={navigation.goBack}
+    >
       <View className="flex-col gap-4">
         <Text className="text-description">
           Se você encontrou algum problema ou tem uma sugestão para melhorar o
